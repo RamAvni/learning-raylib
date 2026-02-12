@@ -7,11 +7,21 @@
 #define SCREEN_WIDTH 1920
 #define SCREEN_HEIGHT 1080
 
-void init() { InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "gorillas"); }
+void init() {
+  InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "gorillas");
+  SetTargetFPS(60);
+}
 
 void cleanup() { CloseWindow(); }
 
-void onEachFrame() {}
+void onEachFrame() {
+
+  BeginDrawing();
+  {
+    ClearBackground(SKYBLUE);
+  }
+  EndDrawing();
+}
 
 int main() {
   init();

@@ -41,14 +41,24 @@ void drawTerrain() {
                       BROWN);
 }
 
+void config() { SetConfigFlags(FLAG_WINDOW_RESIZABLE); }
+
 void init() {
+  config();
   InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "gorillas");
   SetTargetFPS(TARGET_FPS);
 }
 
 void cleanup() { CloseWindow(); }
 
+void keymaps() {
+  if (IsKeyPressed(KEY_F))
+    ToggleFullscreen();
+}
+
 void onEachFrame() {
+  keymaps();
+
   BeginDrawing();
   {
     ClearBackground(SKYBLUE);

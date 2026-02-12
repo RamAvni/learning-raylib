@@ -35,11 +35,10 @@ void drawTerrain() {
   // NOTE: to self, since there's no camera movment, there's no need to re-draw
   // the terrain each time. its static. maybe these for loops are redundent?
   for (int i = 0; i < NUM_OF_TILES_IN_A_COLUMN; ++i)
-    for (int j = 0; j < NUM_OF_TILES_IN_A_ROW; ++j) {
+    for (int j = 0; j < NUM_OF_TILES_IN_A_ROW; ++j)
       if (terrain[i][j])
         DrawRectangle(tileWidth * j, tileHeight * i, tileWidth, tileHeight,
                       BROWN);
-    }
 }
 
 void init() {
@@ -65,4 +64,6 @@ int main() {
     onEachFrame();
 
   cleanup();
+
+  return 0;
 }
